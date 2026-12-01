@@ -9,9 +9,11 @@
 
 % ---------- fonts (sans-serif body, close to Calibri feel) ----------
 \usepackage{fontspec}
-\setmainfont{TeX Gyre Heros}            % Helvetica-like sans
-% CJK font for "张天乐": Noto on GitHub Actions (texlive full image); Droid on Windows.
-\IfFontExistsTF{Noto Sans CJK SC}{\newfontfamily\cjkfont{Noto Sans CJK SC}}{\newfontfamily\cjkfont{Droid Sans Fallback}}
+% Fonts are loaded by FILE NAME so kpathsea finds them inside any TeX Live install;
+% family-name lookup depends on the host's fontconfig and broke the CI build.
+\setmainfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]   % Helvetica-like sans (tex-gyre)
+\newfontfamily\cjkfont{FandolHei-Regular.otf}       % for "张天乐" (fandol, ships with TeX Live)
 \linespread{1.05}
 
 % ---------- packages ----------
@@ -70,15 +72,25 @@ such as small molecules and proteins. On the modeling side, I proposed a trainin
 that enables LLMs to reason over non-text modalities via in-context representation learning, with
 the molecular domain as the testbed (NeurIPS 2025, first author; Prof.\ Alvin Chan as corresponding
 author), and contributed to subsequent work on strategic multimodal representation alignment
-(AAAI 2026) and on understanding modality interaction in multimodal LLMs via partial information
-decomposition (ICML 2026). On the evaluation side, I re-designed the human-evaluation protocol for
+(AAAI 2026), on understanding modality interaction in multimodal LLMs via partial information
+decomposition (ICML 2026), and on how visual perception signals shape reasoning in VLMs (AAAI 2027). On the evaluation side, I re-designed the human-evaluation protocol for
 text-to-video generation (NeurIPS 2024, first author), and contributed to ConvBench, a hierarchical
 multi-turn benchmark for large vision-language models (NeurIPS 2024 Spotlight). Earlier work on
 efficient learning includes expanding-window trajectory matching for lossless graph dataset
-condensation (ICML 2024, co-first author). Across 9 publications at top-tier ML venues (NeurIPS,
+condensation (ICML 2024, co-first author). Across 10 publications at top-tier ML venues (NeurIPS,
 ICML, AAAI) and IEEE conferences, I am first or co-first author on 5. I am supported by the NTU
 Research Scholarship, and serve as a reviewer for ICLR 2026/2027, NeurIPS 2025/2026, ICML 2025/2026, AAAI 2027, and TMLR.
 Further details on my \href{https://ztlmememe.github.io/}{homepage}.
+}
+
+% ---------- RESEARCH QUESTIONS ----------
+\section*{Current Research Questions}
+{\small
+\begin{enumerate}
+  \item \textbf{How should LLMs and domain foundation models work together?} How an LLM can read molecular and protein FM representations directly (even training-free; NeurIPS 2025), how to pass them in compactly without losing task-relevant information, and where each side is truly stronger --- e.g., whether LLMs' 3D biological reasoning reflects internalized biophysics or explicit geometric problem-solving through code.
+  \item \textbf{Does a model do what it says?} Making scientific reasoning checkable: representing each intended edit as a claim verifiable against the generated output, and using that check for training, auditing, and inference-time selection.
+  \item \textbf{How do we optimize against rewards we cannot fully trust?} In biological sequence design, RL against computational proxy rewards can raise predicted scores while real fitness drops; I study how scarce experimental labels can keep optimization honest while preserving diversity, and how to close the loop with wet-lab validation.
+\end{enumerate}
 }
 
 % ---------- EDUCATION ----------
@@ -129,9 +141,9 @@ B.Eng.\ in Computer Science and Technology (Joint Degree in Smart Finance \& Blo
 
 \begin{itemize}[leftmargin=1.4em, itemsep=4pt]
 
-  \item \textbf{(Under review, ICLR'27)}~Do What You Say: Towards Verifiable Reasoning for Scientific Editing.\par
-        \me{Tianle Zhang}, Wanlong Fang, Jiaqi Zhu, Wen Tao, Ying-Peng Tang, Alvin Chan\corr.\par
-        \textit{Under review at the 15th International Conference on Learning Representations, 2027.}
+  \item \textbf{(AAAI'27)}~Focusing and Decomposing Visual Information in VLMs: Whether and How Perception Signals Shape Reasoning across Inference and Training.\par
+        Wanlong Fang, \me{Tianle Zhang}, Ying-Peng Tang, Wen Tao, Alvin Chan\corr.\par
+        \textit{Proceedings of the 41st AAAI Conference on Artificial Intelligence, 2027.}
 
   \item \textbf{(ICML'26)}~Towards Understanding Modality Interaction in Multimodal Language Models via Partial Information Decomposition.\par
         Wanlong Fang, \me{Tianle Zhang}, Wen Tao, Alvin Chan\corr.\par

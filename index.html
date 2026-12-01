@@ -201,6 +201,13 @@
     color: #92400e;
   }
 
+  /* research questions */
+  .rq { padding-left: 1.3em; margin: 0; }
+  .rq li { padding: 8px 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+  .rq li::marker { color: var(--accent); font-weight: 600; }
+  .rq li strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+  .rq .rq-ref { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-mute); }
+
   /* awards & service */
   .grid-list { list-style: none; padding: 0; margin: 0; }
   .grid-list li {
@@ -323,10 +330,45 @@
       </p>
     </section>
 
+    <!-- Research Questions -->
+    <section id="research">
+      <h2>Research Questions</h2>
+      <p style="font-size: 14.5px; color: var(--ink-soft); margin-top: -8px;">
+        Questions I am currently working on, toward reliable AI for biology and chemistry.
+      </p>
+      <ol class="rq">
+        <li>
+          <strong>How should LLMs and domain foundation models work together?</strong>
+          LLMs reason in language; molecular and protein foundation models hold structured domain knowledge.
+          I study how an LLM can read FM representations directly (even without training), how to pass them
+          in compactly without losing what matters, and where each side is truly stronger &mdash; e.g., whether an LLM's
+          3D biological reasoning reflects internalized biophysics or explicit geometric problem-solving through code.
+          <span class="rq-ref">Related: In-Context Representation Learning (NeurIPS 2025)</span>
+        </li>
+        <li>
+          <strong>Does a model do what it says?</strong>
+          In scientific editing, a model can state an intended change and then produce something else.
+          I work on making reasoning checkable: representing each intended edit as a claim that can be verified
+          directly against the output, and using that check for training, auditing, and inference-time selection.
+        </li>
+        <li>
+          <strong>How do we optimize against rewards we cannot fully trust?</strong>
+          In biological sequence design, RL against computational proxy rewards can raise predicted scores while
+          real fitness drops. I study how a small number of experimental measurements can keep optimization honest
+          while preserving diversity &mdash; and, with wet-lab collaborators, how to close the loop between
+          computational design and experimental validation.
+        </li>
+      </ol>
+    </section>
+
     <!-- News -->
     <section id="news">
       <h2>News</h2>
       <ul class="news">
+        <li>
+          <span class="when">Nov 2026</span>
+          <span>Our paper on <em>how visual perception signals shape reasoning in VLMs</em> is accepted to <strong>AAAI 2027</strong>.</span>
+        </li>
         <li>
           <span class="when">May 2026</span>
           <span>Our paper on <em>understanding modality interaction in multimodal LLMs via Partial Information Decomposition</em> is accepted to <strong>ICML 2026</strong>.</span>
@@ -370,11 +412,11 @@
       </p>
 
       <article class="pub">
-        <div class="venue-badge">ICLR<span class="year">2027 · under review</span></div>
+        <div class="venue-badge">AAAI<span class="year">2027</span></div>
         <div>
-          <h3 class="pub-title">Do What You Say: Towards Verifiable Reasoning for Scientific Editing</h3>
-          <p class="pub-authors"><span class="me">Tianle Zhang</span>, Wanlong Fang, Jiaqi Zhu, Wen Tao, Ying-Peng Tang, Alvin Chan<span class="star">†</span></p>
-          <p class="pub-meta"><span class="role">First author</span>Under review at the 15th International Conference on Learning Representations.</p>
+          <h3 class="pub-title">Focusing and Decomposing Visual Information in VLMs: Whether and How Perception Signals Shape Reasoning across Inference and Training</h3>
+          <p class="pub-authors">Wanlong Fang, <span class="me">Tianle Zhang</span>, Ying-Peng Tang, Wen Tao, Alvin Chan<span class="star">†</span></p>
+          <p class="pub-meta"><span class="role">Co-author</span>Proceedings of the 41st AAAI Conference on Artificial Intelligence.</p>
         </div>
       </article>
 
