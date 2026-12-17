@@ -1,41 +1,23 @@
-# CV — auto-built workflow
+# CV — auto-built from `cv.tex`
 
-**Source of truth:** `cv.tex` (XeLaTeX)
-**Output:** `cv.pdf` (auto-generated, do not edit by hand)
+**Source of truth:** `cv.tex` (XeLaTeX). **Output:** `cv.pdf` — built by GitHub Actions, never edit or upload it by hand.
 
-## How to update the CV
+## Update
+1. Edit `cv/cv.tex` on GitHub (pencil icon; or press `.` for the web editor), or let Claude open a PR.
+2. Commit to `main` (or merge the PR).
+3. `Build CV` compiles it and commits `ci: rebuild cv.pdf` (~3 min). The homepage "Download CV" link (`cv/cv.pdf`) updates by itself.
 
-1. Edit `cv.tex` locally (or directly on GitHub web editor).
-2. Commit and push.
-3. GitHub Actions runs `xelatex` and commits the new `cv.pdf` back to the repo (~1 min).
-4. Homepage `Download CV` button is already linked to `cv/cv.pdf` — refreshes automatically.
+Pull requests that touch `cv.tex` are compiled as a check; the PDF is attached to the run as artifact `cv-preview`.
+If a build fails, the live PDF stays at the previous version — check the Actions tab.
 
-## Why this setup
-
-- LaTeX is the academic standard; diffs are readable and reviewable
-- Single source of truth — no more "is the Word file or the PDF the latest?"
-- GitHub Actions runs `xu-cheng/latex-action@v3` with full TeX Live + Noto CJK fonts, so the Chinese name (张天乐) renders correctly without any local setup
-- Triggered only on changes to `cv.tex` or the workflow file → no infinite loops
-
-## Local preview (optional)
-
-```bash
-# requires XeLaTeX + Noto Serif CJK SC
-cd cv/
-latexmk -xelatex cv.tex
-```
+## Fonts
+Fonts are loaded by **file name** (`texgyreheros`, `FandolHei-Regular.otf`), both shipped with TeX Live.
+Do not switch back to family names (`Noto Sans CJK SC`, `Droid Sans Fallback`, ...): those depend on the host's
+fontconfig, and that broke every CI build from May to Dec 2026.
 
 ## Conventions
+- `\me{Tianle Zhang}` bold name · `\eq` equal contribution (*) · `\corr` corresponding author (†)
+- Section heads use `\section*{...}`
 
-- `\me{Tianle Zhang}` — bolds the name in author lists
-- `\eq` — equal-contribution marker (`*`)
-- `\corr` — corresponding-author marker (`†`)
-- Section heads use `\section*{...}` (no numbering)
-
-## To add a new publication
-
-Copy the `\publication{...}{...}{...}{...}` block, change the 4 arguments:
-1. venue tag (e.g., `NeurIPS'26`)
-2. paper title
-3. authors line (use `\me{Tianle Zhang}`, `\eq`, `\corr` as needed)
-4. full venue line
+## Local preview (optional)
+Requires a full TeX Live: `cd cv && latexmk -xelatex cv.tex`

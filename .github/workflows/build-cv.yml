@@ -1,11 +1,18 @@
 name: Build CV
 
+# main:  compile cv.tex and commit cv.pdf back (this is the only producer of cv.pdf)
+# PR:    compile only, as a check; the PDF is attached to the run as an artifact "cv-preview"
 on:
   push:
+    branches: [main]
     paths:
       - 'cv/cv.tex'
       - '.github/workflows/build-cv.yml'
-  workflow_dispatch:  # allow manual trigger from the Actions tab
+  pull_request:
+    paths:
+      - 'cv/cv.tex'
+      - '.github/workflows/build-cv.yml'
+  workflow_dispatch:  # manual trigger from the Actions tab
 
 permissions:
   contents: write  # needed to commit the built PDF back
@@ -17,16 +24,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Compile LaTeX (XeLaTeX, full TeX Live for CJK fonts)
+      - name: Compile LaTeX (XeLaTeX)
         uses: xu-cheng/latex-action@v3
         with:
           root_file: cv.tex
           working_directory: cv
           latexmk_use_xelatex: true
-          # 'full' image ships Noto CJK fonts so xeCJK works out of the box
           texlive_version: 2024
 
-      - name: Commit updated PDF
+      - name: Upload PDF preview (PR only)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-preview
+          path: cv/cv.pdf
+
+      - name: Commit updated PDF (main only)
+        if: github.event_name != 'pull_request'
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "ci: rebuild cv.pdf"
